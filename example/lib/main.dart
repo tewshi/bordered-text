@@ -3,31 +3,54 @@ import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const ExampleApp());
 
-class ExampleApp extends StatelessWidget {
+class ExampleApp extends StatefulWidget {
   const ExampleApp({super.key});
+
+  @override
+  State<ExampleApp> createState() => _ExampleAppState();
+}
+
+class _ExampleAppState extends State<ExampleApp> {
+  // Follows the device until the toggle is used.
+  ThemeMode _themeMode = ThemeMode.system;
+
+  static ThemeData _theme(Brightness brightness) {
+    return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: const Color(0xFF6750A4),
+        brightness: brightness,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'BorderedText',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF6750A4),
-          brightness: Brightness.dark,
-        ),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      themeMode: _themeMode,
+      home: HomePage(
+        onThemeModeChanged: (ThemeMode mode) {
+          setState(() => _themeMode = mode);
+        },
       ),
-      home: const HomePage(),
     );
   }
 }
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required this.onThemeModeChanged});
+
+  /// Called when the light/dark toggle is pressed.
+  final ValueChanged<ThemeMode> onThemeModeChanged;
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
+    final ThemeData theme = Theme.of(context);
+    final TextTheme textTheme = theme.textTheme;
+    final bool isDark = theme.brightness == Brightness.dark;
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -36,7 +59,28 @@ class HomePage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(20.0),
               children: <Widget>[
-                Text('BorderedText', style: textTheme.headlineMedium),
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        'BorderedText',
+                        style: textTheme.headlineMedium,
+                      ),
+                    ),
+                    IconButton.filledTonal(
+                      key: const Key('theme-toggle'),
+                      tooltip: isDark
+                          ? 'Switch to light mode'
+                          : 'Switch to dark mode',
+                      icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+                      onPressed: () {
+                        onThemeModeChanged(
+                          isDark ? ThemeMode.light : ThemeMode.dark,
+                        );
+                      },
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 4.0),
                 Text(
                   'A stroke around any Text widget.',

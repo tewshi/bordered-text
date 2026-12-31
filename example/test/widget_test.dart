@@ -41,6 +41,24 @@ void main() {
     expect(_preview(tester).strokeJoin, StrokeJoin.miter);
   });
 
+  testWidgets('the toggle switches between light and dark mode', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ExampleApp());
+    Brightness brightness() {
+      return Theme.of(tester.element(find.byType(HomePage))).brightness;
+    }
+
+    final Brightness initial = brightness();
+    await tester.tap(find.byKey(const Key('theme-toggle')));
+    await tester.pumpAndSettle();
+    expect(brightness(), isNot(initial));
+
+    await tester.tap(find.byKey(const Key('theme-toggle')));
+    await tester.pumpAndSettle();
+    expect(brightness(), initial);
+  });
+
   testWidgets('the gallery builds without errors', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(600.0, 2400.0);
     tester.view.devicePixelRatio = 1.0;
