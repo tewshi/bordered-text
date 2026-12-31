@@ -30,11 +30,12 @@ jobs:
           flutter-version: ${{ matrix.flutter }}
           cache: true
       - run: flutter --version
-      - run: flutter pub get
+      # The example needs a newer Flutter than the package itself, so it is
+      # only resolved, analyzed and tested on the latest stable.
+      - run: flutter pub get ${{ matrix.flutter != '3.x' && '--no-example' || '' }}
       - name: Check formatting
         if: matrix.flutter == '3.x'
         run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
-      # The example needs a newer Flutter than the package itself.
       - run: flutter analyze ${{ matrix.flutter == '3.x' && '.' || 'lib test' }}
       - run: flutter test
       - name: Test the example
