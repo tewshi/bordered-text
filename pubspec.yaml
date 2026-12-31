@@ -13,7 +13,7 @@ topics:
   - widget
 
 screenshots:
-  - description: Text widgets with coloured strokes drawn around them.
+  - description: The example app, with a live playground and a gallery of stroke styles.
     path: screenshots/sample2.png
 
 environment:

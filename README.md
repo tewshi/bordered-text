@@ -8,11 +8,11 @@ A Flutter widget that draws a stroke (outline) around the glyphs of a `Text` wid
 It is written in pure Dart with no dependencies, so it works on every platform Flutter supports.
 
 <p>
-  <img src="https://github.com/tewshi/bordered-text/blob/master/screenshots/sample2.png?raw=true" alt="Text widgets with coloured strokes"/>
+  <img src="https://github.com/tewshi/bordered-text/blob/master/screenshots/sample2.png?raw=true" alt="The example app: a live playground and three stroke styles"/>
 </p>
 
 <p>
-  <img src="https://github.com/tewshi/bordered-text/blob/master/screenshots/sample.png?raw=true" alt="A text widget with a stroke"/>
+  <img src="https://github.com/tewshi/bordered-text/blob/master/screenshots/sample.png?raw=true" alt="Rich text and wrapping paragraphs with strokes"/>
 </p>
 
 ## Installation
