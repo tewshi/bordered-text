@@ -1,7 +1,7 @@
 name: bordered_text_example
 description: Demonstrates how to use the bordered_text package.
 publish_to: 'none'
-version: 3.1.0
+version: 3.1.1
 
 environment:
   sdk: ^3.13.0

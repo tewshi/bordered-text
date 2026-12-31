@@ -1,3 +1,6 @@
+## [3.1.1] - 2026-12-31
+* update the screenshots to show the new example app
+
 ## [3.1.0] - 2026-12-31
 * add support for `Text.rich` children (previously threw a null check error)
 * the stroke now follows `locale`, `textScaler`, `textWidthBasis` and `textHeightBehavior` of the child, so it no longer drifts from the text when these are set

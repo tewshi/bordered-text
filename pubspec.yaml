@@ -1,6 +1,6 @@
 name: bordered_text
 description: A Flutter widget that draws a stroke (outline) around the glyphs of a Text widget. Pure Dart, so it works on every platform Flutter supports.
-version: 3.1.0
+version: 3.1.1
 homepage: https://github.com/tewshi/bordered-text
 repository: https://github.com/tewshi/bordered-text
 issue_tracker: https://github.com/tewshi/bordered-text/issues
