@@ -1,49 +1,72 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:bordered_text_example/main.dart' show MyApp;
-import 'package:flutter/material.dart';
+import 'package:bordered_text/bordered_text.dart';
+import 'package:bordered_text_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+BorderedText _preview(WidgetTester tester) {
+  return tester.widget<BorderedText>(find.byKey(const Key('preview')));
+}
 
 void main() {
-  testWidgets('BorderedText has a stroke that matches the text', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(MyApp());
+  testWidgets('shows the playground preview', (WidgetTester tester) async {
+    await tester.pumpWidget(const ExampleApp());
 
-    final textFinder = find.text('M');
-    final stroke = textFinder.first;
-
-    expect(stroke, findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('preview')), findsOneWidget);
+    // One Text for the stroke and one for the fill.
+    expect(find.text('Hello, Flutter!'), findsNWidgets(2));
   });
 
-  testWidgets('BorderedText 2 texts in a stack', (WidgetTester tester) async {
-    await tester.pumpWidget(MyApp());
-
-    final textFinder = find.text('M');
-    final stroke = textFinder.first;
-
-    final stackParent = find.ancestor(of: stroke, matching: find.byType(Stack));
-    final stackChildren = find.descendant(
-      of: stackParent,
-      matching: find.text('M'),
-    );
-
-    expect(stackParent, findsOneWidget);
-    expect(stackChildren, findsNWidgets(2));
-  });
-
-  testWidgets('BorderedText has two text elements', (
+  testWidgets('the slider changes the stroke width', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(MyApp());
+    await tester.pumpWidget(const ExampleApp());
+    expect(_preview(tester).strokeWidth, 8.0);
 
-    final textFinder = find.text('M');
+    await tester.tapAt(tester.getTopLeft(find.byType(Slider)));
+    await tester.pump();
 
-    expect(textFinder, findsNWidgets(2));
+    expect(_preview(tester).strokeWidth, lessThan(8.0));
+  });
+
+  testWidgets('the corner buttons change the stroke join', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ExampleApp());
+    expect(_preview(tester).strokeJoin, StrokeJoin.round);
+
+    await tester.tap(find.text('Miter'));
+    await tester.pump();
+
+    expect(_preview(tester).strokeJoin, StrokeJoin.miter);
+  });
+
+  testWidgets('the toggle switches between light and dark mode', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ExampleApp());
+    Brightness brightness() {
+      return Theme.of(tester.element(find.byType(HomePage))).brightness;
+    }
+
+    final Brightness initial = brightness();
+    await tester.tap(find.byKey(const Key('theme-toggle')));
+    await tester.pumpAndSettle();
+    expect(brightness(), isNot(initial));
+
+    await tester.tap(find.byKey(const Key('theme-toggle')));
+    await tester.pumpAndSettle();
+    expect(brightness(), initial);
+  });
+
+  testWidgets('the gallery builds without errors', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(600.0, 2400.0);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const ExampleApp());
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(BorderedText), findsNWidgets(6));
   });
 }
