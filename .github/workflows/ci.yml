@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Flutter ${{ matrix.flutter }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the package supports, and the latest stable.
+        flutter: ["3.41.0", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter }}
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Check formatting
+        if: matrix.flutter == '3.x'
+        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+      # The example needs a newer Flutter than the package itself.
+      - run: flutter analyze ${{ matrix.flutter == '3.x' && '.' || 'lib test' }}
+      - run: flutter test
+      - name: Test the example
+        if: matrix.flutter == '3.x'
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter test
+      - name: Publish dry run
+        if: matrix.flutter == '3.x'
+        run: dart pub publish --dry-run

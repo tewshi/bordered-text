@@ -1,23 +1,17 @@
 name: bordered_text_example
-description: Demonstrates how to use the bordered_text plugin.
+description: Demonstrates how to use the bordered_text package.
 publish_to: 'none'
-version: 3.0.2
+version: 3.1.0
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^6.0.0
-
-  cupertino_icons: ^1.0.8
+  material_ui: ^1.14.0
 
   bordered_text:
     path: ../
@@ -25,6 +19,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
