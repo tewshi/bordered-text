@@ -15,6 +15,8 @@ It is written in pure Dart with no dependencies, so it works on every platform F
   <img src="https://github.com/tewshi/bordered-text/blob/master/screenshots/sample.png?raw=true" alt="Rich text and wrapping paragraphs with strokes"/>
 </p>
 
+These are taken from the [example app](example): a playground for trying every option, and a gallery of ready-made looks. The code for three of them is under [Recipes](#recipes).
+
 ## Installation
 
 ```bash
@@ -69,6 +71,75 @@ const BorderedText(
 )
 ```
 
+## Recipes
+
+The looks from the screenshots above.
+
+**Caption** — readable on any background, with square corners:
+
+```dart
+const BorderedText(
+  strokeWidth: 6.0,
+  strokeColor: Colors.black,
+  strokeJoin: StrokeJoin.miter,
+  strokeMiterLimit: 2.0,
+  child: Text(
+    'WHEN THE BUILD PASSES',
+    style: TextStyle(
+      color: Colors.white,
+      fontSize: 26.0,
+      fontWeight: FontWeight.w900,
+    ),
+  ),
+)
+```
+
+**Neon** — a dark fill, a bright stroke, and shadows for the glow:
+
+```dart
+const BorderedText(
+  strokeWidth: 4.0,
+  strokeColor: Color(0xFF39F6FF),
+  child: Text(
+    'Open late',
+    style: TextStyle(
+      color: Color(0xFF0B0B1A),
+      fontSize: 40.0,
+      fontWeight: FontWeight.bold,
+      fontStyle: FontStyle.italic,
+      shadows: [
+        Shadow(color: Color(0xFF39F6FF), blurRadius: 18.0),
+        Shadow(color: Color(0xFF2D6CDF), blurRadius: 36.0),
+      ],
+    ),
+  ),
+)
+```
+
+**Sticker** — a wide white stroke with a drop shadow:
+
+```dart
+const BorderedText(
+  strokeWidth: 14.0,
+  strokeColor: Colors.white,
+  child: Text(
+    'Yay!',
+    style: TextStyle(
+      color: Color(0xFFE5383B),
+      fontSize: 52.0,
+      fontWeight: FontWeight.w900,
+      shadows: [
+        Shadow(
+          color: Color(0x55000000),
+          offset: Offset(0.0, 4.0),
+          blurRadius: 6.0,
+        ),
+      ],
+    ),
+  ),
+)
+```
+
 ## Properties
 
 | Property        | Type                | Default                        | Description                                              |
@@ -93,7 +164,16 @@ const BorderedText(
 
 ## Example
 
-A runnable app that shows these options is in the [example](example) folder.
+The [example](example) app has two parts:
+
+- **Playground** — a live preview with controls for the stroke width, the corner style, and the stroke and text colours.
+- **Gallery** — the ready-made looks shown above: caption, neon, sticker, rich text and a wrapping paragraph.
+
+It also has a light/dark toggle. Run it with:
+
+```bash
+cd example && flutter run
+```
 
 ## License
 

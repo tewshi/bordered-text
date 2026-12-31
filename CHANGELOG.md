@@ -1,5 +1,6 @@
 ## [3.1.1] - 2026-12-31
 * update the screenshots to show the new example app
+* add recipes for the caption, neon and sticker looks to the README, and describe the example app
 
 ## [3.1.0] - 2026-12-31
 * add support for `Text.rich` children (previously threw a null check error)
